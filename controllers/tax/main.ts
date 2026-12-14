@@ -8,7 +8,7 @@ export const create: RequestHandler = async (req, res, next) => {
     const documentService = new DocumentService();
     const { years, ...body } = req.body;
 
-    if (req.files) {
+    if (req.files && Array.isArray(req.files)) {
       const reports = await Promise.all(req.files.map((f, i) => documentService.upload(f, `${body.dmvId}/${years[i]}`)));
       body.reports = reports.map((r, i) => ({
         year: years[i],
@@ -38,7 +38,7 @@ export const getAll: RequestHandler = async (req, res, next) => {
 export const getById: RequestHandler = async (req, res, next) => {
   try {
     const service = new TaxService();
-    const customerById = await service.getOne(req.params.taxId);
+    const customerById = await service.getOne(req.params.taxId as string);
 
     res.status(200).send(customerById);
   } catch (e) {
