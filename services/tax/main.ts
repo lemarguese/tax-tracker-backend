@@ -91,7 +91,6 @@ class TaxService {
   }
 
   async create (data: Record<string, any>) {
-    console.log(data);
     const wrappedData = { ...data, dependents: JSON.parse(data.dependents), tags: JSON.parse(data.tags) };
 
     return TaxModel.create(wrappedData);

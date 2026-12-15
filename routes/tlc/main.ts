@@ -1,6 +1,10 @@
 import express from "express";
-import { getAll } from "../../controllers/tlc/main";
+import { create, getAll, getOne } from "../../controllers/tlc/main";
+import { verifyCookie } from "../../middleware/auth";
 
 export const router = express.Router();
 
-router.get("/", getAll);
+router.get("/", verifyCookie, getAll);
+router.get('/:tlcCustomerId', verifyCookie, getOne);
+
+router.post("/", verifyCookie, create);

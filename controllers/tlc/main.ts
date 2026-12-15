@@ -11,3 +11,25 @@ export const getAll: RequestHandler = async (req, res, next) => {
     next(e);
   }
 }
+
+export const getOne: RequestHandler = async (req, res, next) => {
+  try {
+    const tlcCustomerService = new TLCCustomerService();
+    const tlcCustomerById = await tlcCustomerService.getOne(req.params.tlcCustomerId);
+
+    res.status(200).send(tlcCustomerById);
+  } catch (e) {
+    next(e);
+  }
+}
+
+export const create: RequestHandler = async (req, res, next) => {
+  try {
+    const tlcCustomerService = new TLCCustomerService();
+    const newTlcCustomer = await tlcCustomerService.create(req.body);
+
+    res.status(201).send(newTlcCustomer);
+  } catch (e) {
+    next(e);
+  }
+}

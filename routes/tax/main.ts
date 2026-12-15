@@ -7,5 +7,4 @@ export const router = express.Router();
 router.get('/', [verifyCookie], getAll);
 router.get('/:taxId', [verifyCookie], getById);
 
-
 router.post('/', [verifyCookie, upload.array('files')], create);
