@@ -33,14 +33,10 @@ app.use('/api/tax', taxCustomersRouter);
 app.use('/api/tlc', tlcCustomersRouter);
 app.use('/api/user', userRouter);
 
-app.listen(3000, () => {
-  console.log("Listening on port 3000");
-});
-
 (async () => {
   try {
     await connectDb();
-    const server = app.listen(8081, () => console.log(`Listening on ${8081}`));
+    const server = app.listen(3000, () => console.log(`Listening on ${3000}`));
 
     const shutdown = async (signal) => {
       console.log(`${signal} received, shutting down`);
